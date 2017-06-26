@@ -8,7 +8,20 @@ FrozenFlask has no binary components and works on 2 or 3, so it can be packaged 
 
     python setup.py bdist_wheel --universal
 
-You should verify that this package works by installing it in a fresh virtualenv and trying it out. Once you see it works, use twine to securely upload to PyPI.
+You should verify that this package works by installing it in a fresh virtualenv and trying it out.
+
+Create a fresh virtualenv.
+
+    virtualenv ~/venvs/scratch
+    source ~/venvs/scratch/bin/activate
+    pip install ~/src/Frozen-Flask/dist/Frozen_Flask-*.whl
+
+Try it out.
+
+    python -c 'import flask_frozen
+    print(flask_frozen.VERSION)'
+
+Once you see it works, use twine to securely upload to PyPI.
 
     twine upload dist/*
 
